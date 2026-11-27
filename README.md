@@ -6,6 +6,9 @@ No toolchain, no IDE.
 
 **Open the installer:** <https://bytebleed2025-star.github.io/p10-installer/>
 
+**Downloads:** [Releases](https://github.com/bytebleed2025-star/p10-installer/releases)
+(binaries for manual flashing, when a release is published).
+
 Use **Chrome or Edge on a desktop** — Web Serial is not available in Firefox or
 Safari, and the page must be opened over HTTPS or localhost. (If the repository
 is renamed, the URL above changes with it.)
@@ -54,6 +57,23 @@ installer.
   5 V panel inputs).
 - Panels need **≥ 2 A each at 5 V** at full white. Never power them from the
   ESP32's 5 V pin. On long chains, inject 5 V at the far end as well.
+
+## Manual flashing
+
+Prefer `esptool.py` or another flasher? Download the matching binaries from
+[Releases](https://github.com/bytebleed2025-star/p10-installer/releases) and
+write them at the ESP32 offsets:
+
+```bash
+esptool.py --chip esp32 -p COM3 erase_flash
+esptool.py --chip esp32 -p COM3 write_flash \
+  0x1000 bootloader.bin \
+  0x8000 partitions.bin \
+  0x10000 firmware-32x16-4.bin
+```
+
+Replace `firmware-32x16-4.bin` with the image for your panel count, and `COM3`
+with your port.
 
 ## First boot
 
