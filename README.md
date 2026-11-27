@@ -4,9 +4,9 @@ Prebuilt firmware for the **ESP32 + P10 / HUB75 LED matrix** project, flashed
 over USB from the browser with [ESP Web Tools](https://esphome.github.io/esp-web-tools/).
 No toolchain, no IDE.
 
-**Open the installer:** <https://bytebleed2025-star.github.io/p10-installer/>
+**Open the installer:** <https://bytebleed2025-star.github.io/P10-MATRIX-installer/>
 
-**Downloads:** [Releases](https://github.com/bytebleed2025-star/p10-installer/releases)
+**Downloads:** [Releases](https://github.com/bytebleed2025-star/P10-MATRIX-installer/releases)
 (binaries for manual flashing, when a release is published).
 
 Use **Chrome or Edge on a desktop** — Web Serial is not available in Firefox or
@@ -61,7 +61,7 @@ installer.
 ## Manual flashing
 
 Prefer `esptool.py` or another flasher? Download the matching binaries from
-[Releases](https://github.com/bytebleed2025-star/p10-installer/releases) and
+[Releases](https://github.com/bytebleed2025-star/P10-MATRIX-installer/releases) and
 write them at the ESP32 offsets:
 
 ```bash
@@ -98,5 +98,5 @@ published to this repository from the private project with:
 ```bash
 git branch -D installer-public          # safe to ignore "not found" the first time
 git subtree split --prefix docs/install -b installer-public
-git push https://github.com/bytebleed2025-star/p10-installer.git installer-public:main
+git push https://github.com/bytebleed2025-star/P10-MATRIX-installer.git installer-public:main
 ```
