@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 410" width="900" height="410"
+     role="img" aria-labelledby="wt">
+  <title id="wt">ESP32 DevKitC to HUB75 panel chain, with a shared 5 V supply</title>
+
+  <defs>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="aOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ff7a00"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="898" height="408" rx="14" fill="#0d1117" stroke="#30363d"/>
+
+  <text x="24" y="34" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="15"
+        font-weight="600" fill="#e6edf3">ESP32 → HUB75 panel chain</text>
+
+  <!-- 5 V supply -->
+  <rect x="24" y="56" width="180" height="92" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="114" y="88" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif"
+        font-size="15" font-weight="600" fill="#e6edf3">5 V PSU</text>
+  <text x="114" y="110" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif"
+        font-size="12" fill="#8b949e">≥ 2 A per panel</text>
+  <text x="114" y="132" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif"
+        font-size="12" fill="#8b949e">+5 V / GND</text>
+
+  <!-- ESP32 -->
+  <rect x="24" y="238" width="180" height="104" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="114" y="272" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif"
+        font-size="15" font-weight="600" fill="#e6edf3">ESP32 DevKitC</text>
+  <text x="114" y="294" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif"
+        font-size="12" fill="#8b949e">HUB75 data pins</text>
+  <text x="114" y="316" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif"
+        font-size="12" fill="#8b949e">3.3 V logic</text>
+
+  <!-- panels -->
+  <g font-family="Segoe UI, Inter, system-ui, sans-serif">
+    <rect x="320" y="150" width="150" height="110" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="395" y="186" text-anchor="middle" font-size="15" font-weight="600" fill="#e6edf3">Panel 1</text>
+    <text x="395" y="210" text-anchor="middle" font-size="12" fill="#8b949e">HUB75 IN → OUT</text>
+    <text x="395" y="232" text-anchor="middle" font-size="12" fill="#8b949e">32×16 px</text>
+
+    <rect x="520" y="150" width="150" height="110" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="595" y="186" text-anchor="middle" font-size="15" font-weight="600" fill="#e6edf3">Panel 2</text>
+    <text x="595" y="210" text-anchor="middle" font-size="12" fill="#8b949e">HUB75 IN → OUT</text>
+    <text x="595" y="232" text-anchor="middle" font-size="12" fill="#8b949e">32×16 px</text>
+
+    <rect x="720" y="150" width="150" height="110" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="795" y="186" text-anchor="middle" font-size="15" font-weight="600" fill="#e6edf3">Panel N</text>
+    <text x="795" y="210" text-anchor="middle" font-size="12" fill="#8b949e">last in chain</text>
+    <text x="795" y="232" text-anchor="middle" font-size="12" fill="#8b949e">OUT left empty</text>
+  </g>
+
+  <!-- ESP32 -> panel 1 data ribbon -->
+  <path d="M114,238 V205 H314" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#aBlue)"/>
+  <text x="150" y="197" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11"
+        fill="#58a6ff">HUB75 ribbon</text>
+
+  <!-- solid 5 V feed -->
+  <path d="M204,80 H270 V130 H395 V144" fill="none" stroke="#ff7a00" stroke-width="2"
+        marker-end="url(#aOrange)"/>
+  <text x="276" y="74" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11"
+        fill="#ff7a00">+5 V</text>
+
+  <!-- panel chain -->
+  <path d="M470,205 H512" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#aBlue)"/>
+  <path d="M670,205 H712" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#aBlue)"/>
+
+  <!-- common ground bus -->
+  <path d="M24,120 H12 V370 H800" fill="none" stroke="#8b949e" stroke-width="2"/>
+  <path d="M24,330 H12" fill="none" stroke="#8b949e" stroke-width="2"/>
+  <path d="M395,260 V370" fill="none" stroke="#8b949e" stroke-width="2"/>
+  <path d="M595,260 V370" fill="none" stroke="#8b949e" stroke-width="2"/>
+  <path d="M795,260 V370" fill="none" stroke="#8b949e" stroke-width="2"/>
+  <text x="620" y="362" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11"
+        fill="#8b949e">common ground</text>
+</svg>

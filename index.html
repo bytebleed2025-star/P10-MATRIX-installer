@@ -172,7 +172,46 @@
     </div>
   </div>
 
-  <h2>2. Flash it</h2>
+  <h2>2. Wire it up</h2>
+  <p class="sub" style="font-size:14px;margin-top:0">
+    The ESP32 drives the data lines; the panels take power from the separate
+    5&nbsp;V supply. The ribbon from the ESP32 goes into the first panel's
+    <code>IN</code> connector, then <code>OUT &rarr; IN</code> down the chain.
+  </p>
+
+  <figure style="margin:14px 0 0">
+    <img src="wiring.svg" alt="Wiring diagram: ESP32 to the first panel via a HUB75 ribbon, a 5 V supply feeding the panels, all grounds common"
+         style="width:100%;height:auto;display:block;border-radius:12px">
+  </figure>
+
+  <table style="margin-top:14px">
+    <tr><th>HUB75</th><th>Signal</th><th>ESP32</th><th>HUB75</th><th>Signal</th><th>ESP32</th></tr>
+    <tr><td>1</td><td>R1</td><td>GPIO 25</td><td>9</td><td>A</td><td>GPIO 23</td></tr>
+    <tr><td>2</td><td>G1</td><td>GPIO 26</td><td>10</td><td>B</td><td>GPIO 19</td></tr>
+    <tr><td>3</td><td>B1</td><td>GPIO 27</td><td>11</td><td>C</td><td>GPIO 5</td></tr>
+    <tr><td>4</td><td>GND</td><td>GND</td><td>12</td><td>D</td><td>GPIO 17</td></tr>
+    <tr><td>5</td><td>R2</td><td>GPIO 14</td><td>13</td><td>CLK</td><td>GPIO 16</td></tr>
+    <tr><td>6</td><td>G2</td><td>GPIO 12</td><td>14</td><td>LAT</td><td>GPIO 4</td></tr>
+    <tr><td>7</td><td>B2</td><td>GPIO 13</td><td>15</td><td>OE</td><td>GPIO 15</td></tr>
+    <tr><td>8</td><td>GND</td><td>GND</td><td>16</td><td>GND</td><td>GND</td></tr>
+  </table>
+
+  <ul style="font-size:14px">
+    <li><strong>Common ground is mandatory</strong> between the ESP32, the 5&nbsp;V
+      supply and every panel, even when the ESP32 is powered over USB.</li>
+    <li>Pin 1 is marked on the ribbon connector; the panel's input is usually
+      labelled <code>IN</code>. The last panel's <code>OUT</code> stays empty.</li>
+    <li><strong>GPIO12 is a boot strapping pin</strong> &mdash; if the board will
+      not boot or flash with the ribbon attached, unplug the ribbon while
+      flashing.</li>
+    <li>Ribbons longer than ~20&nbsp;cm: put a <strong>74HCT245</strong> level
+      shifter between the ESP32 and the panel. It is 3.3&nbsp;V driving 5&nbsp;V
+      inputs.</li>
+    <li>Long chains: feed 5&nbsp;V into the far end too (power injection), otherwise
+      the last panels go dim or pink.</li>
+  </ul>
+
+  <h2>3. Flash it</h2>
   <ol>
     <li>Plug the ESP32 into the PC with a <strong>USB data cable</strong> (not a
       charge-only cable).</li>
@@ -180,7 +219,7 @@
     <li>Confirm the erase prompt, then wait for &ldquo;Installation complete&rdquo;.</li>
   </ol>
 
-  <h2>3. First boot</h2>
+  <h2>4. First boot</h2>
   <p class="sub" style="font-size:14px;margin-top:0">
     Public builds ship with placeholder WiFi credentials, so the board starts its
     own access point:
@@ -197,7 +236,7 @@
     <code>include/config.h</code> and build the firmware yourself.
   </p>
 
-  <h2>4. Add the demo animation</h2>
+  <h2>5. Add the demo animation</h2>
   <p class="sub" style="font-size:14px;margin-top:0">
     Download the sample clip, then use <strong>Upload .mvi video</strong> on the
     board's web page. <a href="demo.mvi" download>demo.mvi</a> (69&nbsp;KB, 4&nbsp;s plasma loop).
