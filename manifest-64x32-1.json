@@ -1,0 +1,24 @@
+{
+  "name": "P10 Matrix - 1 x 64x32 panel",
+  "version": "0.2",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "bootloader.bin",
+          "offset": 4096
+        },
+        {
+          "path": "partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "firmware-64x32-1.bin",
+          "offset": 65536
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P10 Matrix - Installer</title>
+<style>
+  :root {
+    --bg: #0d1117; --card: #161b22; --fg: #e6edf3; --muted: #8b949e;
+    --line: #30363d; --acc: #ff7a00; --ok: #3fb950; --warn: #d29922;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 18px 60px; background: var(--bg); color: var(--fg);
+    font: 15px/1.55 system-ui, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 27px; margin: 0 0 4px; letter-spacing: -.02em; }
+  .sub { color: var(--muted); margin: 0 0 8px; }
+  .ver { color: #6e7681; font-size: 12px; }
+  h2 { font-size: 17px; margin: 34px 0 10px; }
+  .banner {
+    display: none; margin: 18px 0 0; padding: 12px 14px; border-radius: 10px;
+    border: 1px solid #5a4a12; background: #2a2109; color: #e3b341; font-size: 14px;
+  }
+  .banner.show { display: block; }
+  .grid {
+    display: grid; gap: 12px; margin-top: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px; display: flex; flex-direction: column; gap: 2px;
+  }
+  .card.rec { border-color: #7a4a10; box-shadow: 0 0 0 1px #2b1d0d inset; }
+  .tag {
+    font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--acc); font-weight: 700;
+  }
+  .card h3 { margin: 2px 0 0; font-size: 16px; }
+  .card p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+  .card .install { margin-top: auto; }
+  esp-web-install-button { display: block; }
+  esp-web-install-button button {
+    width: 100%; padding: 9px 12px; border-radius: 8px; cursor: pointer;
+    background: var(--acc); border: 1px solid var(--acc); color: #111;
+    font: inherit; font-weight: 600;
+  }
+  esp-web-install-button button:hover { filter: brightness(1.08); }
+  .note {
+    background: #12161d; border: 1px solid var(--line); border-left: 3px solid var(--acc);
+    border-radius: 8px; padding: 12px 14px; color: #c9d1d9; font-size: 14px;
+  }
+  .note strong { color: var(--fg); }
+  ol, ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  code {
+    background: #0b0f14; border: 1px solid var(--line); border-radius: 5px;
+    padding: 1px 5px; font: 13px Consolas, monospace;
+  }
+  a { color: #58a6ff; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  td, th { border-top: 1px solid var(--line); padding: 7px 6px; text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+  footer { margin-top: 40px; color: #6e7681; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>P10 Matrix firmware</h1>
+  <p class="sub">Install over USB directly from this page — no toolchain, no IDE.</p>
+  <p class="ver">v0.2 &middot; ESP32 DevKitC &middot; HUB75</p>
+
+  <div class="banner" id="browserwarn"></div>
+
+  <div class="banner" id="httpswarn" style="border-color:#5a1e1e;background:#2a0f0f;color:#f85149">
+    Web Serial only works on <strong>HTTPS</strong> or <strong>localhost</strong>.
+    Open this page from GitHub Pages or run a local server.
+  </div>
+
+  <div class="note" style="margin-top:18px">
+    <strong>Before you flash:</strong> power the panels from a separate
+    <strong>5&nbsp;V supply</strong> (at least 2&nbsp;A per panel) and connect its
+    ground to the ESP32. Never power a panel from the board's 5&nbsp;V pin.
+    The HUB75 ribbon goes <code>OUT &rarr; IN</code> between panels.
+  </div>
+
+  <h2>1. Choose your panel setup</h2>
+  <p class="sub" style="font-size:14px;margin-top:0">
+    This is the number of panels chained on the ribbon cable. All panels in a
+    chain must be the same size. The installer erases the ESP32 flash, including
+    any saved settings.
+  </p>
+
+  <div class="grid">
+    <div class="card rec">
+      <div class="tag">32 &times; 16 &middot; P10 RGB</div>
+      <h3>4 panels</h3>
+      <p>128 &times; 16 display</p>
+      <esp-web-install-button manifest="manifest-32x16-4.json">
+        <button slot="activate">Install</button>
+        <span slot="unsupported">Chrome or Edge needed</span>
+        <span slot="not-allowed">Needs HTTPS or localhost</span>
+      </esp-web-install-button>
+    </div>
+
+    <div class="card">
+      <div class="tag">32 &times; 16 &middot; P10 RGB</div>
+      <h3>3 panels</h3>
+      <p>96 &times; 16 display</p>
+      <esp-web-install-button manifest="manifest-32x16-3.json">
+        <button slot="activate">Install</button>
+        <span slot="unsupported">Chrome or Edge needed</span>
+        <span slot="not-allowed">Needs HTTPS or localhost</span>
+      </esp-web-install-button>
+    </div>
+
+    <div class="card">
+      <div class="tag">32 &times; 16 &middot; P10 RGB</div>
+      <h3>2 panels</h3>
+      <p>64 &times; 16 display</p>
+      <esp-web-install-button manifest="manifest-32x16-2.json">
+        <button slot="activate">Install</button>
+        <span slot="unsupported">Chrome or Edge needed</span>
+        <span slot="not-allowed">Needs HTTPS or localhost</span>
+      </esp-web-install-button>
+    </div>
+
+    <div class="card">
+      <div class="tag">32 &times; 16 &middot; P10 RGB</div>
+      <h3>1 panel</h3>
+      <p>32 &times; 16 display</p>
+      <esp-web-install-button manifest="manifest-32x16-1.json">
+        <button slot="activate">Install</button>
+        <span slot="unsupported">Chrome or Edge needed</span>
+        <span slot="not-allowed">Needs HTTPS or localhost</span>
+      </esp-web-install-button>
+    </div>
+
+    <div class="card">
+      <div class="tag">64 &times; 32 &middot; HUB75</div>
+      <h3>4 panels</h3>
+      <p>256 &times; 32 display</p>
+      <esp-web-install-button manifest="manifest-64x32-4.json">
+        <button slot="activate">Install</button>
+        <span slot="unsupported">Chrome or Edge needed</span>
+        <span slot="not-allowed">Needs HTTPS or localhost</span>
+      </esp-web-install-button>
+    </div>
+
+    <div class="card">
+      <div class="tag">64 &times; 32 &middot; HUB75</div>
+      <h3>2 panels</h3>
+      <p>128 &times; 32 display</p>
+      <esp-web-install-button manifest="manifest-64x32-2.json">
+        <button slot="activate">Install</button>
+        <span slot="unsupported">Chrome or Edge needed</span>
+        <span slot="not-allowed">Needs HTTPS or localhost</span>
+      </esp-web-install-button>
+    </div>
+
+    <div class="card">
+      <div class="tag">64 &times; 32 &middot; HUB75</div>
+      <h3>1 panel</h3>
+      <p>64 &times; 32 display</p>
+      <esp-web-install-button manifest="manifest-64x32-1.json">
+        <button slot="activate">Install</button>
+        <span slot="unsupported">Chrome or Edge needed</span>
+        <span slot="not-allowed">Needs HTTPS or localhost</span>
+      </esp-web-install-button>
+    </div>
+  </div>
+
+  <h2>2. Flash it</h2>
+  <ol>
+    <li>Plug the ESP32 into the PC with a <strong>USB data cable</strong> (not a
+      charge-only cable).</li>
+    <li>Click <strong>Install</strong> above and pick the board's serial port.</li>
+    <li>Confirm the erase prompt, then wait for &ldquo;Installation complete&rdquo;.</li>
+  </ol>
+
+  <h2>3. First boot</h2>
+  <p class="sub" style="font-size:14px;margin-top:0">
+    Public builds ship with placeholder WiFi credentials, so the board starts its
+    own access point:
+  </p>
+  <table>
+    <tr><th>WiFi network</th><td><code>P10-Matrix</code></td></tr>
+    <tr><th>Password</th><td><code>matrix1234</code></td></tr>
+    <tr><th>Control panel</th><td><code>http://192.168.4.1</code></td></tr>
+  </table>
+  <p class="sub" style="font-size:14px">
+    From there you can set the text, speed, brightness and colour, switch modes
+    and upload animations. To join your own WiFi instead, edit
+    <code>WIFI_SSID</code> / <code>WIFI_PASS</code> in
+    <code>include/config.h</code> and build the firmware yourself.
+  </p>
+
+  <h2>4. Add the demo animation</h2>
+  <p class="sub" style="font-size:14px;margin-top:0">
+    Download the sample clip, then use <strong>Upload .mvi video</strong> on the
+    board's web page. <a href="demo.mvi" download>demo.mvi</a> (69&nbsp;KB, 4&nbsp;s plasma loop).
+    You can convert your own GIF or video with <code>tools/video_to_mvi.py</code>
+    from the project repository.
+  </p>
+
+  <h2>If something is wrong</h2>
+  <ul>
+    <li><strong>No serial port / connection failed</strong> &mdash; use a data
+      cable, install the CP2102 or CH340 USB driver, and close any serial monitor
+      that is holding the port.</li>
+    <li><strong>Panel stays black</strong> &mdash; some panels use the FM6126A
+      driver. Build from source with <code>PANEL_DRIVER_FM6126A 1</code> (see the
+      README), or try <code>PANEL_CLKPHASE_FALLING 1</code> for a one-pixel
+      shift.</li>
+    <li><strong>Only part of the image, or a duplicated image</strong> &mdash;
+      wrong panel-count build or wrong panel size; reinstall the matching
+      variant.</li>
+    <li><strong>Flicker or dim colours</strong> &mdash; the 5&nbsp;V supply is
+      too small; use at least 2&nbsp;A per panel and inject power at both ends of
+      long chains.</li>
+  </ul>
+
+  <footer>
+    Firmware built from the project sources with PlatformIO. Installer powered by
+    <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>.
+    Use Chrome or Edge on a desktop; Firefox and Safari do not support Web Serial.
+  </footer>
+</div>
+
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js"></script>
+<script>
+  (function () {
+    var warn = document.getElementById('browserwarn');
+    if (!('serial' in navigator)) {
+      warn.textContent = 'This browser cannot flash boards. Open this page in Chrome or Edge on a desktop.';
+      warn.classList.add('show');
+    }
+    var secure = location.protocol === 'https:' ||
+                 location.hostname === 'localhost' ||
+                 location.hostname === '127.0.0.1';
+    if (!secure) {
+      document.getElementById('httpswarn').style.display = 'block';
+    }
+  })();
+</script>
+</body>
+</html>
